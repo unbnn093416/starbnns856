@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3301</title>
+  <style>
+    body {
+      background-color: #000000;
+      color: #ffffff;
+      font-family: monospace;
+      margin: 0;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+      box-sizing: border-box;
+    }
+    img {
+      width: 220px;
+      height: 220px;
+      margin-bottom: 30px;
+    }
+    .message {
+      font-size: 16px;
+      line-height: 1.8;
+      margin-bottom: 24px;
+      color: #cccccc;
+    }
+    .cipher {
+      font-size: 18px;
+      letter-spacing: 2px;
+      line-height: 2.0;
+      background-color: #0a0a0a;
+      border: 1px solid #333333;
+      padding: 20px 24px;
+      margin-bottom: 30px;
+      color: #ffffff;
+    }
+    .input-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 320px;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      background-color: #000000;
+      border: 1px solid #ffffff;
+      color: #ffffff;
+      font-family: monospace;
+      font-size: 16px;
+      text-align: center;
+      box-sizing: border-box;
+      outline: none;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #ffffff;
+      color: #000000;
+      border: none;
+      font-family: monospace;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:active {
+      background-color: #cccccc;
+    }
+    #error {
+      color: #ff4444;
+      font-size: 14px;
+      margin-top: 12px;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <img src="bnns_star_puzzle-v5.svg" alt="symbol">
+
+  <div class="message">
+    真実を求める者へ。<br>
+    数字の奥に眠る言葉を英語で示せ。
+  </div>
+
+  <div class="cipher">
+    1 - 3 - 8 - 9 - 5 - 22 - 5 - 13 - 5 - 14 - 20<br>      15 - 6<br>      20 - 18 - 21 - 20 - 8
+  </div>
+
+  <div class="input-area">
+    <input type="text" id="answer" placeholder="ENTER KEY" autocomplete="off">
+    <button onclick="checkAnswer()">VERIFY</button>
+  </div>
+
+  <div id="error"></div>
+
+  <script>
+    function checkAnswer() {
+      const raw = document.getElementById('answer').value.trim().toUpperCase();
+      const normalized = raw.replace(/\s+/g, '');
+      const validAnswers = [
+        'ACHIEVEMENTOFTRUTH',
+        'TRUTHACHIEVEMENT',
+        'PROOFOFTRUTH',
+        '真実の実績'
+      ];
+      if (validAnswers.includes(normalized)) {
+        window.location.href = 'stage2.html';
+      } else {
+        document.getElementById('error').textContent = 'ACCESS DENIED.';
+      }
+    }
+
+    document.getElementById('answer').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        checkAnswer();
+      }
+    });
+  </script>
+
+</body>
+</html>
